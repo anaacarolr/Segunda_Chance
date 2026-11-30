@@ -11,14 +11,13 @@
             nova história.</p>
     </div>
     <!-- Pet Grid -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 justify-content-lg-evenly ">
+    <div class="row flex-wrap gap-2 justify-content-start">
         {% for i in animais %}
         <!-- Pet Card 1: Barnaby -->
-            <div class="card pet-card h-100 shadow-sm border-0">
+            <div class="card pet-card shadow-sm border-0 p-1">
                 <div class="pet-img-wrapper">
                     <img alt="Barnaby"
-                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEJ2qgDJG9NY9ma6BI0PCJrCpKvyrTWOB2pq9p17HCYR2E55Q2h_TR26a3GgsnTp6KkDL-NIZRfGS5uJpS2V4pMAtpb6HDqQe5jHm2sMkYnurwpqRaaW8t0ASLUw9LisdvwapcgCMwkvdgss0nXKY2ppGC5VqIBsBERewg5tGjESyiLhhEgcA8HrXAZjQeCX-5nUa28VYYx2VXhWgKX6sibZSI1tR_dgLVvWx74eFQph-5OvYURV-2"
-                         width="307" height="230"/> <!--307 -->
+                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEJ2qgDJG9NY9ma6BI0PCJrCpKvyrTWOB2pq9p17HCYR2E55Q2h_TR26a3GgsnTp6KkDL-NIZRfGS5uJpS2V4pMAtpb6HDqQe5jHm2sMkYnurwpqRaaW8t0ASLUw9LisdvwapcgCMwkvdgss0nXKY2ppGC5VqIBsBERewg5tGjESyiLhhEgcA8HrXAZjQeCX-5nUa28VYYx2VXhWgKX6sibZSI1tR_dgLVvWx74eFQph-5OvYURV-2"/> <!--307 -->
                 </div>
                 <div class="card-body d-flex flex-column p-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -39,10 +38,10 @@
                                                             {{i.porte}}
                                                         </span>
                     </div>
-                    <button class="brand-outline w-100 py-2 rounded-pill d-flex align-items-center justify-content-center gap-1">
+                    <a href="{{ url_for('adotar_animal', id_animal=i.id) }}" class="text-decoration-none shadow text-success w-100 py-2 rounded-pill d-flex align-items-center justify-content-center gap-1">
                         <span>Adotar</span>
-                        <span class="material-symbols-outlined fs-5">arrow_forward</span>
-                    </button>
+                        <span class="material-symbols-outlined fs-5">favorite</span>
+                    </a>
                 </div>
             </div>
         {% endfor %}

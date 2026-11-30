@@ -1,20 +1,19 @@
-{% extends 'base3.html' %}
+{% extends 'base.html' %}
 
 {% block conteudo %}
 <!-- BEGIN: MainContent -->
-<main class="py-5" data-purpose="main-denuncias-container">
+<main class="py-3" data-purpose="main-denuncias-container">
     <div class="container-xl">
         <!-- BEGIN: PageHeaderSection -->
-        <section class="mb-4" data-purpose="page-heading">
+        <section class="mb-1" data-purpose="page-heading">
             <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
                 <div>
                     <!-- Breadcrumb / Section indicator -->
-                    <div class="d-flex align-items-center gap-2 mb-2">
-<span class="badge-section-header">
-<span class="material-symbols-outlined" style="font-size: 14px;">shield</span>
-                Painel de Proteção e Resgate
-              </span>
-                        <span class="text-muted" style="font-size: 0.85rem;">• Gestão de Denúncias</span>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="badge-section-header">
+                    <span class="material-symbols-outlined" style="font-size: 14px;">shield</span>
+                        Painel de Proteção e Resgate
+                    </span>
                     </div>
                     <!-- Title and Subtitle -->
                     <h1 class="font-brand-title fw-bold fs-2 text-emerald-950 mb-1">Denúncias Recebidas</h1>
@@ -23,41 +22,66 @@
                     </p>
                 </div>
                 <!-- Action Buttons -->
-                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 flex-wrap" data-purpose="header-buttons">
-                    <a class="btn btn-success" type="button" href="{{ url_for('ongs') }}">
-                        <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
-                        Voltar ao Painel
-                    </a>
-                </div>
+                <a class="btn btn-dark d-flex gap-1" type="button" href="{{ url_for('dashboard_ong') }}">
+                    <span class="material-symbols-outlined align-self-center" style="font-size: 18px;">arrow_back</span>
+                    Voltar ao Painel
+                </a>
+
             </div>
             <!-- END: ReportsList -->
         </section>
     </div>
 </main>
 <section class="d-flex flex-column gap-3 w-90 m-4" data-purpose="denuncias-list">
-    {% for i in denuncia %}
+
+    <div class="w-100 d-flex justify-content-end align-items-center px-5 gap-3">
+        <p class="fw-bold align-self-center fs-5 m-0">Filtrar por: </p>
+        {% if estado != '0' %}
+        <a class="btn btn-outline-dark d-flex align-items-center"
+           href="{{ url_for('listar_denuncia_anonima', estado=0, cidade=ong_on.cidade) }}">
+            <span class="material-symbols-outlined fs-5">close</span>{{ ong_on.estado }}
+        </a>
+        {% else %}
+        <a class="btn btn-outline-dark d-flex align-items-center"
+           href="{{ url_for('listar_denuncia_anonima', estado=ong_on.estado, cidade=ong_on.cidade) }}">
+            <span class="material-symbols-outlined fs-5">autorenew</span>Redefinir
+        </a>
+        {% endif %}
+
+        {% if cidade != '0' %}
+        <a class="btn btn-outline-dark d-flex align-items-center"
+           href="{{ url_for('listar_denuncia_anonima', estado=ong_on.estado, cidade=0) }}"> <span
+                class="material-symbols-outlined fs-5">close</span>{{ ong_on.cidade }}</a>
+        {% endif %}
+    </div>
+    {% for i in denuncias %}
     <!-- Card 2 -->
     <article class="report-card p-4 shadow-sm" data-purpose="report-card-urgent-2">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-    {% if i.urgencia == "Sim" %}
-    <span class="badge-urgent">
-
-    <span class="material-symbols-outlined" style="font-size: 15px;">priority_high</span>{{i.urgencia}}</span>
+        <div class="d-flex flex-column justify-content-between gap-2">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                {% if i.urgencia == "Sim" %}
+                <span class="badge-urgent">
+                    <span class="material-symbols-outlined" style="font-size: 15px;">priority_high</span>Urgente</span>
                 {% else %}
+                <span class="badge-regular">
+                    <span class="material-symbols-outlined"
+                          style="font-size: 15px;">priority_high</span>Ocorrência</span>
                 {% endif %}
 
-                <p class="text-secondary mb-3" style="font-size: 0.95rem; line-height: 1.5;"><strong class="text-dark">Descrição
-                    do caso:</strong>{{i.descricao}}</p>
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-<span class="badge-meta">
-<span class="material-symbols-outlined text-emerald-700" style="font-size: 16px;">location_on</span>
-<span class=""><strong>Estado:</strong>{{i.estado}}</span>
-
-</span>
+                <p class="text-secondary mb-3 flex-grow-1" style="font-size: 0.95rem; line-height: 1.5;">
+                    <strong class="text-dark">Descrição do caso:</strong>{{i.descricao}}
+                </p>
+                <div class="d-flex flex-column align-items-center gap-2 flex-wrap">
+                    <a class="btn rounded-pill btn-outline-success" href="#">Resolver</a>
+                    <span class="badge-meta">
+                        <span class="material-symbols-outlined text-emerald-700"
+                              style="font-size: 16px;">location_on</span>
+                        <span class=""><strong></strong>{{i.cidade}}</span>
+                        <span class="material-symbols-outlined text-emerald-700" style="font-size: 16px;">map</span>
+                        <span class=""><strong></strong>{{i.estado}}</span>
+                    </span>
                 </div>
             </div>
-
         </div>
     </article>
     {% endfor %}

@@ -15,19 +15,25 @@
 </head>
 <body>
 <!-- TopNavBar -->
-<nav class="navbar navbar-expand-md bg-surface-container-lowest sticky-top shadow-sm py-0" style="height: 112px;">
-    <div class="container-xl px-3 px-md-4 h-100 d-flex align-items-center">
+<nav class="navbar navbar-expand-md bg-white sticky-top sticky-top shadow-sm py-0" style="height: 112px;">
+    <div class="container-xl px-3 px-md-4 h-100 d-flex align-items-center overflow-hidden">
         <!-- Brand Logo -->
-        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}"><img src="../static/img/Logo Segunda Chance.png"
-                                                                        alt="Segunda Chance" height="200"
-                                                                        width="200"></a>
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+            <img src="/static/img/Logo Segunda Chance.png" alt="Segunda Chance" height="200" width="200">
+        </a>
         <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
             <!-- Navigation Links -->
             <!-- Actions -->
-            <div class="d-flex align-items-center gap-3">
-                <a class="btn success text-primary text-decoration-none fw-semibold" href="{{ url_for('login_usuarios') }}">Entrar</a>
-                <a class="btn btn-success shadow-ambient hover-lift" href="{{ url_for('cadastrar_usuario') }}">Cadastrar</a>
-            </div>
+            {% if ong_on %}
+                <div class="d-flex align-items-center gap-3">
+                    <h5>Ola, <span class="text-secondary">{{ ong_on.nome_fantasia }}</span></h5>
+                </div>
+            {% else %}
+                <div class="d-flex align-items-center gap-3">
+                    <a class="btn success text-primary text-decoration-none fw-semibold" href="{{ url_for('login_usuarios') }}">Entrar</a>
+                    <a class="btn btn-success shadow-ambient hover-lift" href="{{ url_for('cadastrar_usuario') }}">Cadastrar</a>
+                </div>
+            {% endif %}
         </div>
     </div>
 </nav>

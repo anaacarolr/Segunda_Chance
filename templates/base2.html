@@ -15,14 +15,14 @@
 </head>
 <body>
 <!-- TopNavBar -->
-<nav class="navbar navbar-expand-md bg-surface-container-lowest sticky-top shadow-sm py-0" style="height: 112px;">
+<nav class="navbar navbar-expand-md bg-white sticky-top shadow-sm py-0" style="height: 112px;">
     <div class="container-xl px-3 px-md-4 h-100 d-flex align-items-center">
         <!-- Brand Logo -->
-        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}"><img src="../static/img/Logo Segunda Chance.png"
-                                                                        alt="Segunda Chance" height="200"
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}"><img
+                src="../static/img/Logo Segunda Chance.png"
+                alt="Segunda Chance" height="200"
 
-                                                                        width="200"></a>
-        {% if current_user.is_authenticated %}
+                width="200"></a>
         <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
             <!-- Navigation Links -->
             <ul class="navbar-nav me-4 mb-2 mb-md-0 gap-3 gap-md-4">
@@ -36,14 +36,23 @@
                     <a class="nav-link nav-link-custom pb-1 px-0" href="{{ url_for('home') }}">Sair</a>
                 </li>
                 <li>
-                    <span class="nav-link nav-link-custom pb-1 px-0">Olá, {{ current_user.nome }}</span>
+                    <span class="nav-link nav-link-custom pb-1 px-0">Olá,{{ user_on.nome }}</span>
                 </li>
             </ul>
         </div>
-        {% endif %}
+
     </div>
 </nav>
 <div class="conteudo">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            <div class="flash-container">
+                {% for categoria, mensagem in mensagens %}
+                    <div class="flash flash-{{ categoria }}">{{ mensagem }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
     {% block conteudo %}
 
     {% endblock %}

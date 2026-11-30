@@ -1,4 +1,4 @@
-{% extends 'base3.html' %}
+{% extends 'base.html' %}
 
 {% block conteudo %}
 
@@ -12,23 +12,17 @@
                     <span class="material-symbols-outlined fs-6">apartment</span> Instituição Ativa
                 </div>
                 <h1 class="display-5 fw-bold mb-2" style="color: #1a3a2a; letter-spacing: -0.5px;">Painel da ONG</h1>
-                <p class="text-secondary fs-5 mb-0">
-                    Bem-vindo de volta. Aqui está o que está acontecendo no seu santuário.
-                </p>
             </div>
 
             <!-- Botões de Ação: Ver Denúncias e Cadastrar Novo Animal -->
             <div class="col-lg-6 col-md-12 d-flex flex-wrap justify-content-lg-end gap-3">
-                <a href="{{ url_for('listar_denuncia_anonima') }}" class="btn btn-brand-outline shadow-sm px-4 py-2">
+                <a href="{{ url_for('listar_denuncia_anonima', estado=1, cidade=1) }}" class="btn btn-custom-error shadow-sm px-4 py-2">
                     <span class="material-symbols-outlined fs-5">warning</span>
                     Ver Denúncias
                 </a>
-                <a href="{{ url_for('cadastro_animal') }}" class="btn btn-brand-outline shadow-sm px-4 py-2">
-                    <span class="material-symbols-outlined fs-5">add_circle</span>
-                    Cadastrar Novo Animal
-                </a>
-                 <a href="{{ url_for('listar_animais') }}" class="btn btn-brand-outline shadow-sm px-4 py-2 d-flex">
-                    <span class="material-symbols-outlined fs-5">visibility</span>
+
+                 <a href="{{ url_for('listar_animais_ong') }}" class="btn rounded-pill btn-outline-warning shadow-sm px-4 py-2 d-flex fw-bold">
+                    <span class="material-symbols-outlined fs-5 align-self-center me-1">pets</span>
                     Ver animais
                 </a>
             </div>
@@ -47,7 +41,7 @@
                         </div>
                     </div>
                     <div class="display-4 fw-bold mb-2" style="color: #1a3a2a; font-family: 'Quicksand', sans-serif;">
-                        1,248
+                        {{ adotados }}
                     </div>
                 </div>
             </div>
@@ -63,7 +57,7 @@
                         </div>
                     </div>
                     <div class="display-4 fw-bold mb-2" style="color: #1a3a2a; font-family: 'Quicksand', sans-serif;">
-                        342
+                        {{ disponiveis }}
                     </div>
                 </div>
             </div>

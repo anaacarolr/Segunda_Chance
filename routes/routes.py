@@ -1,31 +1,31 @@
 import requests
 
-url = "http://10.135.232.25:5002"
+url = "http://10.135.232.9:5002"
 
 url_cnpj = "https://publica.cnpj.ws"
 
-def post_animal(nome, id_user,categoria, porte, sexo, raca, idade):
+def post_animal(nome,categoria, porte, sexo, raca, idade, id_ong):
     url_ = f"{url}/animal_post"
     dados_animal = {
         "nome": nome,
-        "id_user": id_user,
+        "id_ong": int(id_ong),
         "categoria": categoria,
         "porte": porte,
         "sexo": sexo,
         "raca": raca,
-
         "idade": idade
     }
 
     dados = requests.post(url_, json=dados_animal)
-    return dados.json()
+    return dados
 
-def post_denuncia(descricao, urgencia, estado):
+def post_denuncia(descricao, urgencia, estado, cidade):
     url_ = f"{url}/denuncia_post"
     dados_denuncia = {
         "descricao": descricao,
         "urgencia": urgencia,
-        "estado": estado
+        "estado": estado,
+        "cidade": cidade
     }
 
     dados = requests.post(url_, json=dados_denuncia)
@@ -50,12 +50,14 @@ def post_login_usuario(email, senha):
     dados = requests.post(url_, json=dados_usuario)
     return dados
 
-def post_ong(nome, cnpj, estado, senha):
+def post_ong(nome_completo, nome_fantasia, cnpj, estado, cidade, senha):
     url_ = f"{url}/post_ong"
     dados_usuario = {
-        "nome": nome,
+        "nome": nome_completo,
+        "nome_fantasia": nome_fantasia,
         "cnpj": cnpj,
         "estado": estado,
+        "cidade": cidade,
         "senha": senha
     }
     dados = requests.post(url_, json=dados_usuario)
@@ -93,8 +95,42 @@ def get_animais():
     dados = requests.get(url_)
     return dados.json()
 
-def get_denuncia():
-    url_ = f"{url}/denuncia_get"
+def get_animais_ong(id_ong):
+    url_ = f"{url}/animais/ong/{id_ong}"
+
+    dados = requests.get(url_)
+    return dados.json()
+
+def get_animais_adotados(id_ong):
+    url_ = f"{url}/animais/adotados/{id_ong}"
+
+    dados = requests.get(url_)
+    return dados.json()
+
+def get_animais_disponiveis(id_ong):
+    url_ = f"{url}/animais/disponiveis/{id_ong}"
+
+    dados = requests.get(url_)
+    return dados.json()
+
+def get_animal(id_animal):
+    url_ = f"{url}/animal/detalhes"
+    dados = {
+        "id": id_animal
+    }
+    dados = requests.get(url_, json=dados)
+    return dados.json()
+
+def get_denuncia(estado=None, cidade=None):
+    print(f"routes: {estado}, {cidade}")
+    if cidade is None and estado != None:
+        url_ = f"{url}/denuncias/{estado}"
+    elif estado is None:
+        url_ = f"{url}/denuncias"
+    else:
+        url_ = f"{url}/denuncias/{estado}/{cidade}"
+
+    print(url_)
 
     dados = requests.get(url_)
     return dados.json()
