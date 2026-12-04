@@ -1,11 +1,49 @@
 import requests
+from flask import g, session
+import os
+from dotenv import load_dotenv
 
-url = "http://10.135.232.9:5002"
+load_dotenv()
+
+url = os.getenv("API_BASE_URL")
 
 url_cnpj = "https://publica.cnpj.ws"
 
+def get_headers():
+    token = session.get('access_token')
+    if token:
+        return {'Authorization': f'Bearer {token}'}
+    return {}
+
+def api_post(endpoint, payload):
+    """
+        Metodo genérico para requisições POST para a API.
+    """
+    url_ = f"{url}{endpoint}"
+
+    try:
+        # timeout=10: Se a API não responder em 10 segundos, cancela!
+        resposta = requests.post(url_, json=payload, headers=get_headers(),timeout=5)
+        print(f"rota:{endpoint} - status_code:{resposta}")
+        return resposta
+    # Captura QUALQUER erro de rede (Sem internet, API caiu, Timeout)
+    except requests.exceptions.RequestException as e:
+        print(f"Erro de comunicação com a API [POST {endpoint}]: {e}")
+        return None  # Retorna Nulo de forma silenciosa para o app.py tratar
+
+def api_get(endpoint):
+    """
+        Método genérico para requisições GET para a API.
+    """
+    url_ = f"{url}{endpoint}"
+    try:
+        return requests.get(url_, headers=get_headers(), timeout=2)
+    except requests.exceptions.RequestException as e:
+        print(f"Erro de comunicação com a API [GET {endpoint}]:{e}")
+        return None
+
+
 def post_animal(nome,categoria, porte, sexo, raca, idade, id_ong):
-    url_ = f"{url}/animal_post"
     dados_animal = {
         "nome": nome,
         "id_ong": int(id_ong),
@@ -15,9 +53,7 @@ def post_animal(nome,categoria, porte, sexo, raca, idade, id_ong):
         "raca": raca,
         "idade": idade
     }
-
-    dados = requests.post(url_, json=dados_animal)
-    return dados
+    return api_post("/animal_post", dados_animal)
 
 def post_denuncia(descricao, urgencia, estado, cidade):
     url_ = f"{url}/denuncia_post"
@@ -63,6 +99,10 @@ def post_ong(nome_completo, nome_fantasia, cnpj, estado, cidade, senha):
     dados = requests.post(url_, json=dados_usuario)
     return dados
 
+def get_ong(id_ong):
+    ong = api_get(f"/ong/{id_ong}")
+    return ong
+
 def post_login_ong(cnpj, senha):
     url_ = f"{url}/login_da_ong"
     dados_usuario = {
@@ -70,7 +110,8 @@ def post_login_ong(cnpj, senha):
         "senha": senha
     }
     dados = requests.post(url_, json=dados_usuario)
-    return dados.json()
+    print(dados)
+    return dados
 
 def post_verificar_email(email):
     url_ = f"{url}/verificar_email"
@@ -114,26 +155,26 @@ def get_animais_disponiveis(id_ong):
     return dados.json()
 
 def get_animal(id_animal):
-    url_ = f"{url}/animal/detalhes"
-    dados = {
-        "id": id_animal
-    }
-    dados = requests.get(url_, json=dados)
-    return dados.json()
+    url_ = f"/animal/{id_animal}"
+    dados = api_get(url_)
+
+    if dados.status_code == 200:
+        print(dados.json())
+        return dados.json()
+    return None
 
 def get_denuncia(estado=None, cidade=None):
     print(f"routes: {estado}, {cidade}")
     if cidade is None and estado != None:
-        url_ = f"{url}/denuncias/{estado}"
+        url_ = f"/denuncias/{estado}"
     elif estado is None:
-        url_ = f"{url}/denuncias"
+        url_ = f"/denuncias"
     else:
-        url_ = f"{url}/denuncias/{estado}/{cidade}"
+        url_ = f"/denuncias/{estado}/{cidade}"
 
     print(url_)
 
-    dados = requests.get(url_)
-    return dados.json()
+    return api_get(url_)
 
 def get_cnpj(cnpj):
     # 1 - Definir o endpoint que vai ser consumido
@@ -145,3 +186,22 @@ def get_cnpj(cnpj):
     # 3 - Retornar os dados
     return dados.json()
 
+def put_animal(nome,porte,sexo,raca,idade,categoria,id_animal):
+
+
+    dados_animal = {
+        "nome": nome,
+        "porte": porte,
+        "sexo": sexo,
+        "raca": raca,
+        "idade": idade,
+        "categoria": categoria,
+    }
+
+    dados = api_post(f"/put_animal/{id_animal}", dados_animal)
+    return dados.json()
+
+
+def post_excluir_animal(id_animal):
+    dados = api_post(f"/animal/excluir/{id_animal}", None)
+    return dados

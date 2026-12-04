@@ -14,7 +14,7 @@
         <!-- Requisito 6.1.2: Campo de Busca -->
         <form method="POST" action="#" class="d-flex gap-2 mb-2 w-100">
             <button class="btn btn-outline-primary" type="submit">Buscar</button>
-            <input type="text" name="busca" class="form-control" placeholder="Buscar produto por nome..."
+            <input type="text" name="busca" class="form-control" placeholder="Buscar animal por nome..."
                    value="{{ busca }}">
             <button type="reset" class="btn btn-outline-secondary">Limpar</button>
 
@@ -51,11 +51,11 @@
                 <td>{{ p.categoria }}</td>
                 <td>
                     <!-- Botão Editar (Abre Modal preenchido) -->
-                    <a class="btn btn-sm btn-warning" href="#">Editar
+                    <a class="btn btn-sm btn-warning" href="{{ url_for('edit_animal', id_animal=p.id) }}">Editar
                     </a>
 
                     <!-- Requisito 6.1.5: Botão Excluir (Formulário inline) -->
-                    <form method="POST" class="d-inline">
+                    <form action="{{url_for ('excluir_animal', id_animal=p.id) }}" method="POST" class="d-inline">
                         <button type="submit" class="btn btn-sm btn-danger"
                                 onclick="return confirm('Certeza que deseja excluir?')">Excluir
                         </button>

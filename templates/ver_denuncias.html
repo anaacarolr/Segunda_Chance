@@ -38,41 +38,73 @@
         <p class="fw-bold align-self-center fs-5 m-0">Filtrar por: </p>
         {% if estado != '0' %}
         <a class="btn btn-outline-dark d-flex align-items-center"
-           href="{{ url_for('listar_denuncia_anonima', estado=0, cidade=ong_on.cidade) }}">
-            <span class="material-symbols-outlined fs-5">close</span>{{ ong_on.estado }}
+           href="{{ url_for('listar_denuncia_anonima', estado=0, cidade=ong.cidade) }}">
+            <span class="material-symbols-outlined fs-5">close</span>{{ ong.estado }}
         </a>
         {% else %}
         <a class="btn btn-outline-dark d-flex align-items-center"
-           href="{{ url_for('listar_denuncia_anonima', estado=ong_on.estado, cidade=ong_on.cidade) }}">
+           href="{{ url_for('listar_denuncia_anonima', estado=ong.estado, cidade=ong.cidade) }}">
             <span class="material-symbols-outlined fs-5">autorenew</span>Redefinir
         </a>
         {% endif %}
 
         {% if cidade != '0' %}
         <a class="btn btn-outline-dark d-flex align-items-center"
-           href="{{ url_for('listar_denuncia_anonima', estado=ong_on.estado, cidade=0) }}"> <span
-                class="material-symbols-outlined fs-5">close</span>{{ ong_on.cidade }}</a>
+           href="{{ url_for('listar_denuncia_anonima', estado=ong.estado, cidade=0) }}"> <span
+                class="material-symbols-outlined fs-5">close</span>{{ ong.cidade }}</a>
         {% endif %}
     </div>
     {% for i in denuncias %}
     <!-- Card 2 -->
-    <article class="report-card p-4 shadow-sm" data-purpose="report-card-urgent-2">
-        <div class="d-flex flex-column justify-content-between gap-2">
-            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
-                {% if i.urgencia == "Sim" %}
-                <span class="badge-urgent">
-                    <span class="material-symbols-outlined" style="font-size: 15px;">priority_high</span>Urgente</span>
-                {% else %}
-                <span class="badge-regular">
-                    <span class="material-symbols-outlined"
-                          style="font-size: 15px;">priority_high</span>Ocorrência</span>
-                {% endif %}
+    <article class="report-card p-2 shadow-sm" data-purpose="report-card-urgent-2">
 
-                <p class="text-secondary mb-3 flex-grow-1" style="font-size: 0.95rem; line-height: 1.5;">
-                    <strong class="text-dark">Descrição do caso:</strong>{{i.descricao}}
-                </p>
+            <div class="d-flex justify-content-between align-items-center gap-1 flex-wrap">
+                <div class="d-flex flex-column gap-2">
+                    {% if i.urgencia == "Sim" %}
+                        <span class="badge-urgent">
+                            <span class="material-symbols-outlined" style="font-size: 15px;">priority_high</span>
+                            Urgente
+                        </span>
+                    {% else %}
+                        <span class="badge-regular">
+                            <span class="material-symbols-outlined" style="font-size: 15px;">
+                                priority_high
+                            </span>
+                            Ocorrência
+                        </span>
+                    {% endif %}
+
+                    {% if i.fk_id_ong %}
+                    <p class="text-secondary mb-3 flex-grow-1">
+                        <span class="badge-success">
+                            <span class="material-symbols-outlined fs-6">bolt</span>
+                            <strong class="text-dark align-self-center">Ação tomada</strong>
+                        </span>
+                    </p>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="d-flex flex-column justify-content-start flex-grow-1">
+                    <p class=" flex-grow-1">
+                        <strong class="text-dark">Descrição do caso:</strong> {{i.descricao}}
+                    </p>
+
+                    {% if i.fk_id_ong %}
+                    <p class="text-secondary flex-grow-1" style="font-size: 0.95rem; line-height: 1.5;">
+                        {{i.descricao_acao}}
+                    </p>
+                    {% endif %}
+                </div>
+
+
                 <div class="d-flex flex-column align-items-center gap-2 flex-wrap">
-                    <a class="btn rounded-pill btn-outline-success" href="#">Resolver</a>
+                    {% if not i.fk_id_ong %}
+                    <button type="button" class="btn rounded-pill btn-outline-success" data-bs-toggle="modal"
+                            data-bs-target="#modalDenuncia{{ i.id }}">Resolver
+                    </button>
+                    {% endif %}
                     <span class="badge-meta">
                         <span class="material-symbols-outlined text-emerald-700"
                               style="font-size: 16px;">location_on</span>
@@ -82,8 +114,31 @@
                     </span>
                 </div>
             </div>
-        </div>
     </article>
+
+    <!-- Modal para resolver denuncia -->
+    <div class="modal fade" id="modalDenuncia{{ i.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" action="{{ url_for('resolver_denuncia', id_denuncia=i.id) }}">
+                    <div class="modal-header"><h5 class="modal-title">Resolver denuncia</h5></div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label>
+                                Ação Tomada
+                                <input type="text" class="form-control w-100" height="h-100" name="form-acao" required>
+                                <input type="text" class="form-control" name="form-id-ong"
+                                       value="{{ g.current_user.id }}" hidden>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Resolver</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     {% endfor %}
 
 </section>

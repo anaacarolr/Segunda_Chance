@@ -15,6 +15,12 @@
     --btn-error-hover: #93000a;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: var(--surface);
@@ -486,10 +492,9 @@ body {
     width: 100%;
 }
 
---cor-sucesso: #2f855a;
-    --cor-sucesso-fundo: #e6fffa;
-    --cor-erro: #c53030;
-    --cor-erro-fundo: #fff5f5;
+.img-animal {
+    max-height: calc(100vh - 200px);
+}
 
 .flash-container {
     margin-bottom: 20px;

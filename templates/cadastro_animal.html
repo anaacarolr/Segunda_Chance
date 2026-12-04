@@ -3,13 +3,13 @@
 {% block conteudo %}
 
 <!-- Conteúdo Principal -->
-<main class="flex-grow-1 py-5">
+<main class="flex-grow-1 py-3">
     <div class="container-xl">
         <div class="row justify-content-center">
             <div class="col-lg-10 col-xl-9">
 
                 <!-- Header da Página -->
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                     <div class="d-flex align-items-center gap-3">
                         <div class="icon-box">
                             <span class="material-symbols-outlined fs-3">sound_detection_dog_barking</span>
@@ -21,15 +21,15 @@
                         </div>
                     </div>
                     <div>
-                            <span class="badge rounded-pill text-success bg-success-subtle border border-success-subtle px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1">
-                                <span class="material-symbols-outlined fs-6">verified</span> Formulário Oficial
-                            </span>
+                        <span class="badge rounded-pill text-success bg-success-subtle border border-success-subtle px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined fs-6">verified</span> Formulário Oficial
+                        </span>
                     </div>
                 </div>
 
                 <!-- Card do Formulário -->
-                <div class="card card-custom p-4 p-md-5">
-                    <form action="{{ url_for('cadastro_animal' )}}" method="POST">
+                <div class="card card-custom p-4">
+                    <form action="{{ url_for('cadastro_animal' )}}" enctype="multipart/form-data" method="POST">
 
                         <!-- Bloco 1: Identificação Básica -->
                         <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
@@ -43,15 +43,12 @@
                                 <label for="form-nome" class="form-label">Nome do Animal <span
                                         class="text-danger">*</span></label>
                                 <div class="input-group">
-                                        <span class="input-group-text bg-light text-muted border-end-0"
-                                              style="border-radius: 12px 0 0 12px;">
+                                        <span class="input-group-text bg-light text-muted border-end-0">
                                             <span class="material-symbols-outlined fs-5">edit</span>
                                         </span>
-                                    <!-- input para escrever -->
                                     <input type="text" class="form-control border-start-0" id="form-nome"
                                            name="form-nome"
-                                           placeholder="Ex: Rex, Mel, Thor..." required
-                                           style="border-radius: 0 12px 12px 0;">
+                                           placeholder="Ex: Rex, Mel, Thor..." required>
                                 </div>
                             </div>
 
@@ -59,10 +56,9 @@
                             <div class="col-md-6">
                                 <label for="form-categoria" class="form-label">Tipo de Animal <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control border-start-0" id="form-categoria"
+                                <input type="text" class="form-control" id="form-categoria"
                                        name="form-categoria"
-                                       placeholder="Ex: Gato, Cachorro, Coelho..." required
-                                       style="border-radius: 0 12px 12px 0;">
+                                       placeholder="Ex: Gato, Cachorro, Coelho..." required>
                             </div>
 
                             <!-- Raça -->
@@ -74,16 +70,36 @@
                             </div>
 
                             <!-- Idade -->
-                            <div class="col-md-6">
+                            <div class="col-3">
                                 <label for="form-idade" class="form-label">Idade <span
                                         class="text-danger">*</span></label>
                                 <div class="row g-2">
-                                    <div class="col-7">
-                                        <input type="number" min="0" class="form-control" id="form-idade"
-                                               name="form-idade" placeholder="Ex: 2" required>
+                                    <div class="input-group">
+                                        <input id="form-idade" name="form-idade" type="number" class="form-control"
+                                               placeholder="12" aria-label="Seu usuário"
+                                               aria-describedby="sufixo-idade">
+                                        <span class="input-group-text" id="sufixo-idade">Mês(es)</span>
                                     </div>
-                                    <div class="col-5">
-                                            <p>Mês(es)</p>
+                                </div>
+                            </div>
+                            <!-- Sexo -->
+                            <div class="col-3 ps-2">
+                                <label class="form-label d-block">Sexo <span class="text-danger">*</span></label>
+                                <div class="d-flex gap-4 pt-1">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="sexo" id="form-sexoM"
+                                               value="Macho" required>
+                                        <label class="form-check-label fw-semibold" for="form-sexoM">
+                                            <span class="material-symbols-outlined align-middle fs-3 text-primary">male</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="sexo" id="form-sexo"
+                                               value="Fêmea" required>
+                                        <label class="form-check-label fw-semibold" for="form-sexo">
+                                            <span class="material-symbols-outlined align-middle fs-3"
+                                                  style="color: #d63384;">female</span>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
@@ -92,94 +108,50 @@
                         <hr class="my-4 text-muted opacity-25">
 
                         <!-- Bloco 2: Características Físicas e Status -->
-                        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
-                            <span class="material-symbols-outlined fs-5">straighten</span> Características e Status
-                        </h5>
-
-                        <div class="row g-3 mb-4">
+                        <div class="row g-3 mb-1">
                             <!-- Porte -->
-                            <div class="col-md-6">
+                            <div class="col-6">
+                                <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
+                                    <span class="material-symbols-outlined fs-5">straighten</span> Características e Status
+                                </h5>
                                 <label for="form-porte" class="form-label">Porte <span
                                         class="text-danger">*</span></label>
                                 <select class="form-select" id="form-porte" name="form-porte" required>
                                     <option value="" selected disabled>Selecione o porte...</option>
-                                    <option value="pequeno">Pequeno (até 10 kg)</option>
-                                    <option value="medio">Médio (11 a 25 kg)</option>
-                                    <option value="grande">Grande (26 a 45 kg)</option>
+                                    <option value="Pequeno">Pequeno (até 10 kg)</option>
+                                    <option value="Médio">Médio (11 a 25 kg)</option>
+                                    <option value="Grande">Grande (26 a 45 kg)</option>
                                 </select>
                             </div>
+                            <!-- Fotos e Descrição Adicional -->
+                            <div class="col-6">
+                                <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
+                                    <span class="material-symbols-outlined fs-5">photo_camera</span> Foto e Observações
+                                </h5>
+                                <label for="fotoAnimal" class="form-label">
+                                    Imagem <span class="text-danger">*</span>
+                                </label>
+                                <div class="row g-3 mb-1">
+                                    <div class="col-12">
+                                        <div class="upload-area d-flex align-items-center">
+                                            <span class="material-symbols-outlined display-5 mb-1 fs-3"
+                                            style="color: var(#2d6a4f);">add_photo_alternate</span>
+                                            <input type="file" class="form-control" id="fotoAnimal" name="imagem"
+                                                   accept="image/*">
 
-                            <!-- Sexo -->
-                            <div class="col-md-6">
-                                <label class="form-label d-block">Sexo <span class="text-danger">*</span></label>
-                                <div class="d-flex gap-4 pt-1">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="sexo" id="form-sexoM"
-                                               value="Macho" required>
-                                        <label class="form-check-label fw-semibold" for="form-sexoM">
-                                            <span class="material-symbols-outlined align-middle fs-6 text-primary">male</span>
-                                            Macho
-                                        </label>
+                                        </div>
+                                        <p class="text-muted small mb-3">Formatos aceitos: JPG, PNG ou WEBP (Máx.
+                                                5MB)</p>
                                     </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="sexo" id="form-sexo"
-                                               value="Fêmea" required>
-                                        <label class="form-check-label fw-semibold" for="form-sexo">
-                                            <span class="material-symbols-outlined align-middle fs-6"
-                                                  style="color: #d63384;">female</span> Fêmea
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="status-toggle-card h-100">
-                                    <div class="form-check d-flex align-items-center gap-2">
 
-
-                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- Card Auxiliar de Dicas -->
-                        <div class="mt-4 p-3 bg-white rounded-4 border d-flex align-items-center gap-3">
-                            <div class="icon-box bg-warning-subtle text-warning-emphasis d-flex justify-content-center align-items-center"
-                                 style="width: 38px; height: 38px;">
-                                <span class="material-symbols-outlined fs-5">tips_and_updates</span>
-                            </div>
-                            <p class="mb-0 small text-muted">
-                                <strong class="text-dark">Dica de Adoção:</strong> Animais com fotos nítidas e detalhes
-                                sobre
-                                temperamento têm <strong>3x mais chances</strong> de encontrar um lar amoroso
-                                rapidamente.
-                            </p>
-                        </div>
-                        <hr class="my-4 text-muted opacity-25">
-                        <!-- Bloco 3: Fotos e Descrição Adicional -->
-                        <!--<h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
-                            <span class="material-symbols-outlined fs-5">photo_camera</span> Foto e Observações
-                        </h5>
-                        <div class="row g-3 mb-4">
-                            <div class="col-12">
-                                <div class="upload-area">
-                                    <span class="material-symbols-outlined display-5 mb-2"
-                                          style="color: var(#2d6a4f);">add_photo_alternate</span>
-                                    <h6 class="fw-bold mb-1">Arraste e solte uma foto ou clique para buscar</h6>
-                                    <p class="text-muted small mb-3">Formatos aceitos: JPG, PNG ou WEBP (Máx. 5MB)</p>
-                                    <input type="file" class="d-none" id="fotoAnimal" name="foto" accept="image/*">
-                                    <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3"
-                                            onclick="document.getElementById('fotoAnimal').click();"
-                                            style="color: var(#2d6a4f); border-color: var(#2d6a4f);">
-                                        Escolher Foto
-                                    </button>
-                                </div>
-                            </div>
 
-                        </div>-->
                         <!-- Botões de Ação -->
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
-
-
-                            <a class="btn btn-brand-light flex-grow-1 text-start d-flex" type="button" href="{{ url_for('listar_animais_ong') }}">
+                            <a class="btn btn-brand-light flex-grow-1 text-start d-flex" type="button"
+                               href="{{ url_for('listar_animais_ong') }}">
                                 <span class="material-symbols-outlined align-self-center pe-1" style="font-size: 18px;">arrow_back</span>
                                 Voltar ao Painel
                             </a>
@@ -200,13 +172,6 @@
         </div>
     </div>
 </main>
-
-<!-- Rodapé Minimalista -->
-<footer class="py-3 text-center text-secondary small bg-white border-top mt-auto">
-    <div class="container-xl">
-        Projeto Segunda Chance &copy; 2026. Todos os direitos reservados.
-    </div>
-</footer>
 
 
 {% endblock conteudo %}

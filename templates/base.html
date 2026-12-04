@@ -18,15 +18,18 @@
 <nav class="navbar navbar-expand-md bg-white sticky-top sticky-top shadow-sm py-0" style="height: 112px;">
     <div class="container-xl px-3 px-md-4 h-100 d-flex align-items-center overflow-hidden">
         <!-- Brand Logo -->
-        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('dashboard_ong') }}">
             <img src="/static/img/Logo Segunda Chance.png" alt="Segunda Chance" height="200" width="200">
         </a>
         <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
             <!-- Navigation Links -->
             <!-- Actions -->
-            {% if ong_on %}
+
+            {% if current_user %}
                 <div class="d-flex align-items-center gap-3">
-                    <h5>Ola, <span class="text-secondary">{{ ong_on.nome_fantasia }}</span></h5>
+                    <h5>Ola, <span class="text-secondary">{{ current_user.nome_fantasia }}</span>
+                        <span><a href="{{url_for('logout')}}">Sair</a></span>
+                    </h5>
                 </div>
             {% else %}
                 <div class="d-flex align-items-center gap-3">
@@ -38,6 +41,15 @@
     </div>
 </nav>
 <div class="conteudo">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    <div class="flash-container">
+                        {% for categoria, mensagem in mensagens %}
+                            <div class="flash flash-{{ categoria }}">{{ mensagem }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
     {% block conteudo %}
 
     {% endblock %}

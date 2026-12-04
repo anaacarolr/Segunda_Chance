@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+<!-- Conteúdo Principal -->
+<main class="flex-grow-1 py-3">
+    <div class="container-xl">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+
+                <!-- Header da Página -->
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box">
+                            <span class="material-symbols-outlined fs-3">sound_detection_dog_barking</span>
+                        </div>
+                        <div>
+                            <h1 class="h3 fw-bold mb-1" style="color: #1a3a2a;">Editar Animal</h1>
+                            <p class="text-muted mb-0">Atualize os dados do animal para disponibilizá-lo para adoção ou
+                                controle interno.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="badge rounded-pill text-success bg-success-subtle border border-success-subtle px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined fs-6">verified</span> Formulário Oficial
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card do Formulário -->
+                <div class="card card-custom p-4">
+                    <form action="{{ url_for('edit_animal', id_animal=animal.id ) }}" enctype="multipart/form-data" method="POST">
+
+                        <!-- Bloco 1: Identificação Básica -->
+                        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
+                            <span class="material-symbols-outlined fs-5">badge</span> Dados Básicos
+                        </h5>
+
+                        <div class="row g-3 mb-4">
+                            <!-- Nome do Animal -->
+                            <!-- Estética -->
+                            <div class="col-md-6">
+                                <label for="form-nome" class="form-label">Nome do Animal <span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted border-end-0">
+                                            <span class="material-symbols-outlined fs-5">edit</span>
+                                        </span>
+                                    <input type="text" class="form-control border-start-0" id="form-nome"
+                                           name="form-nome" value="{{animal.nome}}"
+                                           placeholder="Ex: Rex, Mel, Thor..." required>
+                                </div>
+                            </div>
+
+                            <!-- Tipo / Espécie -->
+                            <div class="col-md-6">
+                                <label for="form-categoria" class="form-label">Tipo de Animal <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="form-categoria"
+                                       name="form-categoria" value="{{animal.categoria}}"
+                                       placeholder="Ex: Gato, Cachorro, Coelho..." required>
+                            </div>
+
+                            <!-- Raça -->
+                            <div class="col-md-6">
+                                <label for="form-raca" class="form-label">Raça <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="form-raca" name="form-raca" value="{{animal.raca}}"
+                                       placeholder="Ex: Vira-lata (SRD), Labrador, Siamês..." required>
+                            </div>
+
+                            <!-- Idade -->
+                            <div class="col-3">
+                                <label for="form-idade" class="form-label">Idade <span
+                                        class="text-danger">*</span></label>
+                                <div class="row g-2">
+                                    <div class="input-group">
+                                        <input id="form-idade" name="form-idade" type="number" class="form-control" value="{{animal.idade}}"
+                                               placeholder="12" aria-label="Seu usuário"
+                                               aria-describedby="sufixo-idade">
+                                        <span class="input-group-text" id="sufixo-idade">Mês(es)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Sexo -->
+                            <div class="col-3 ps-2">
+                                <label class="form-label d-block">Sexo <span class="text-danger">*</span></label>
+                                <div class="d-flex gap-4 pt-1">
+                                    <div class="form-check">
+                                        {% if animal.sexo == "Macho" %}
+                                            <input value="Macho" class="form-check-input" type="radio" name="sexo"                                               checked required>
+                                        {% else %}
+                                            <input value="Macho" class="form-check-input" type="radio" name="sexo"
+                                               checked required>
+                                        {% endif %}
+                                        <label class="form-check-label fw-semibold">
+                                            <span class="material-symbols-outlined align-middle fs-3 text-primary">male</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        {% if animal.sexo == "Femea" %}
+                                            <input value="Femea" class="form-check-input" type="radio" name="sexo" checked>                                               checked required>
+                                        {% else %}
+                                            <input value="Femea" class="form-check-input" type="radio" name="sexo" required>
+                                        {% endif %}
+                                        <label class="form-check-label fw-semibold">
+                                            <span class="material-symbols-outlined align-middle fs-3"
+                                                  style="color: #d63384;">female</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25">
+
+                        <!-- Bloco 2: Características Físicas e Status -->
+                        <div class="row g-3 mb-1">
+                            <!-- Porte -->
+                            <div class="col-6">
+                                <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
+                                    <span class="material-symbols-outlined fs-5">straighten</span> Características e Status
+                                </h5>
+                                <label for="form-porte" class="form-label">Porte <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select" id="form-porte" name="form-porte" required>
+                                    <option value="" selected disabled>Selecione o porte...</option>
+                                    {% if animal.porte == "Pequeno" %}
+                                    <option selected value="Pequeno">Pequeno (até 10 kg)</option>
+                                    {% else %}
+                                    <option value="Pequeno">Pequeno (até 10 kg)</option>
+                                    {% endif %}
+                                    {% if animal.porte == "Médio" %}
+                                    <option selected value="Médio">Médio (11 a 25 kg)</option>
+                                    {% else %}
+                                    <option value="Médio">Médio (11 a 25 kg)</option>
+                                    {% endif %}
+                                    {% if animal.porte == "Grande" %}
+                                    <option selected value="Grande">Grande (26 a 45 kg)</option>
+                                    {% else %}
+                                    <option value="Grande">Grande (26 a 45 kg)</option>
+                                    {% endif %}
+                                </select>
+                            </div>
+                            <!-- Fotos e Descrição Adicional -->
+                            <div class="col-6">
+                                <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(#2d6a4f);">
+                                    <span class="material-symbols-outlined fs-5">photo_camera</span> Foto e Observações
+                                </h5>
+                                <label for="fotoAnimal" class="form-label">
+                                    Imagem <span class="text-danger">*</span>
+                                </label>
+                                <div class="row g-3 mb-1">
+                                    <div class="col-12">
+                                        <div class="upload-area d-flex align-items-center">
+                                            <span class="material-symbols-outlined display-5 mb-1 fs-3"
+                                            style="color: var(#2d6a4f);">add_photo_alternate</span>
+                                            <input type="file" class="form-control" id="fotoAnimal" name="imagem"
+                                                   accept="image/*">
+
+                                        </div>
+                                        <p class="text-muted small mb-3">Formatos aceitos: JPG, PNG ou WEBP (Máx.
+                                                5MB)</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                            <a class="btn btn-brand-light flex-grow-1 text-start d-flex" type="button"
+                               href="{{ url_for('listar_animais_ong') }}">
+                                <span class="material-symbols-outlined align-self-center pe-1" style="font-size: 18px;">arrow_back</span>
+                                Voltar ao Painel
+                            </a>
+
+                            <button type="reset"
+                                    class="btn btn-light px-4 py-2 fw-semibold text-secondary rounded-pill border ">
+                                Limpar
+                            </button>
+                            <button type="submit"
+                                    class="btn btn-success  d-inline-flex align-items-center gap-2 shadow-sm">
+                                <span class="material-symbols-outlined fs-5">send</span>
+                                Editar Animal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+{% endblock conteudo %}
